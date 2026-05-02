@@ -19,6 +19,15 @@ It remembers architectural decisions, naming conventions, constraints, and workf
 
 It complements RAG/code search and should not replace artifact retrieval.
 
+## Tribute to cag-bench
+
+unCAGd is built from the creator's own `cag-bench` project, which made this CAG methodology possible.
+This repo is the practical OpenClaw MCP/skill implementation layer that grew out of that benchmark work.
+
+Attribution:
+- GitHub org: [GuideboardLabs](https://github.com/GuideboardLabs)
+- Origin project: `cag-bench` (under GuideboardLabs)
+
 ## Runtime baseline
 
 Recommended Node runtime: **Node 22 LTS**.
