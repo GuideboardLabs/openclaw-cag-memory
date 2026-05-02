@@ -1,0 +1,17 @@
+[
+  {
+    "id": "fce80a6f-b387-4f9e-9ea5-d4e54ae6d3b5",
+    "projectId": "openclaw-plugin-demo",
+    "scope": { "repo": "openclaw-plugin-demo", "branch": "main" },
+    "kind": "architecture",
+    "statement": "Use TypeScript and SQLite for the MCP server.",
+    "rationale": "Local-first MVP with deterministic retrieval and easy npm install.",
+    "source": { "type": "user", "ref": "chat approval", "capturedAt": "2026-05-02T00:00:00.000Z" },
+    "status": "validated",
+    "confidence": 0.95,
+    "supersedes": [],
+    "tags": ["typescript", "sqlite", "mcp"],
+    "createdAt": "2026-05-02T00:00:00.000Z",
+    "updatedAt": "2026-05-02T00:00:00.000Z"
+  }
+]

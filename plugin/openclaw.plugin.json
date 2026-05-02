@@ -1,0 +1,15 @@
+{
+  "id": "uncagd",
+  "name": "unCAGd",
+  "version": "1.0.0",
+  "description": "unCAGd: validated decision memory for OpenClaw tools and skills",
+  "kind": "memory",
+  "entry": "./index.js",
+  "configSchema": "./config.schema.json",
+  "skills": [
+    {
+      "name": "uncagd",
+      "path": "../skills/uncagd/SKILL.md"
+    }
+  ]
+}

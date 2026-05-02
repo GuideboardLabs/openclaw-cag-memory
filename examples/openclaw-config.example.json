@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "uncagd-memory": {
+      "command": "uncagd",
+      "args": ["start"],
+      "env": {
+        "UNCAGD_MEMORY_DB": "~/.openclaw/uncagd-memory/memory.sqlite"
+      }
+    }
+  },
+  "skills": [
+    {
+      "name": "uncagd",
+      "path": "./skills/uncagd/SKILL.md"
+    }
+  ]
+}

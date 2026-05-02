@@ -1,0 +1,15 @@
+node_modules/
+dist/
+release/
+
+# Local runtime artifacts
+*.log
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+
+# OS/editor noise
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

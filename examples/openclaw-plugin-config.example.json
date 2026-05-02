@@ -1,0 +1,18 @@
+{
+  "plugins": {
+    "entries": {
+      "uncagd": {
+        "path": "./plugin"
+      }
+    },
+    "slots": {
+      "memory": "uncagd"
+    }
+  },
+  "mcpServers": {
+    "uncagd-memory": {
+      "command": "uncagd",
+      "args": ["start"]
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "name": "@uncagd/openclaw-cag-memory",
+  "version": "1.0.0",
+  "description": "unCAGd: validated decision memory for OpenClaw tools and skills",
+  "license": "MIT",
+  "type": "module",
+  "main": "dist/index.js",
+  "bin": {
+    "uncagd": "dist/cli/main.js",
+    "openclaw-cag-memory": "dist/cli/main.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/cli/main.js start",
+    "test": "vitest run",
+    "dev": "tsx src/cli/main.ts",
+    "contract:verify": "node scripts/verify-contract.mjs",
+    "release:sign": "node scripts/sign-release.mjs",
+    "security:audit": "node scripts/security-audit.mjs",
+    "audit:deps": "npm audit --omit=dev"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.29.0",
+    "better-sqlite3": "^9.6.0",
+    "commander": "^12.1.0",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.12",
+    "@types/node": "^24.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.9.0",
+    "vitest": "^3.2.0"
+  }
+}

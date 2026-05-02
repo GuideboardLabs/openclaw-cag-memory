@@ -1,0 +1,15 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "dbPath": {
+      "type": "string",
+      "description": "Optional SQLite path override"
+    },
+    "enableEmbeddings": {
+      "type": "boolean",
+      "default": false
+    }
+  }
+}
