@@ -5,7 +5,7 @@
   "mcpServer": {
     "name": "uncagd-memory",
     "command": "uncagd",
-    "args": ["start"]
+    "args": ["mcp", "serve"]
   },
   "tools": [
     "cag.capture_candidate",

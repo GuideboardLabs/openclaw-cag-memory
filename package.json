@@ -20,7 +20,7 @@
     "audit:deps": "npm audit --omit=dev"
   },
   "engines": {
-    "node": ">=18"
+    "node": ">=22 <23"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.29.0",

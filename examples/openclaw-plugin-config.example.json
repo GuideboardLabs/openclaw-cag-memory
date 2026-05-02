@@ -12,7 +12,7 @@
   "mcpServers": {
     "uncagd-memory": {
       "command": "uncagd",
-      "args": ["start"]
+      "args": ["mcp", "serve"]
     }
   }
 }

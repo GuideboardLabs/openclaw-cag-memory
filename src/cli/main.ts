@@ -22,6 +22,15 @@ program
     await startMcpServer();
   });
 
+const mcp = program.command("mcp").description("MCP server commands");
+
+mcp
+  .command("serve")
+  .description("Start MCP server over stdio (alias of `start`)")
+  .action(async () => {
+    await startMcpServer();
+  });
+
 program
   .command("export")
   .description("Export project memory")

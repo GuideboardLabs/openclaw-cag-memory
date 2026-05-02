@@ -17,14 +17,21 @@ unCAGd: validated decision memory for OpenClaw tools and skills.
 unCAGd gives OpenClaw durable, validated project memory without forking OpenClaw.
 It remembers architectural decisions, naming conventions, constraints, and workflow commitments, then retrieves only relevant validated decisions when agents or skills need them.
 
-It is designed to complement RAG/code search, not replace artifact retrieval.
+It complements RAG/code search and should not replace artifact retrieval.
 
-## Why this split
+## Runtime baseline
 
-- Technical naming (`openclaw-cag-memory`) preserves discoverability and install clarity.
-- Product naming (`unCAGd`) gives user-facing identity for docs, skill UX, and CLI usage.
+Recommended Node runtime: **Node 22 LTS**.
 
-## Install
+```bash
+nvm install 22
+nvm use 22
+nvm alias default 22
+```
+
+This repo includes `.nvmrc` pinned to `22`.
+
+## Install (repo-local)
 
 ```bash
 npm install
@@ -49,10 +56,57 @@ Skill files:
 - [SKILL.md](/home/sc/openclaw-cag-memory/skills/uncagd/SKILL.md)
 - [_meta.json](/home/sc/openclaw-cag-memory/skills/uncagd/_meta.json)
 
+## Install from ClawHub
+
+ClawHub installs skills into OpenClaw workspace, not your shell CWD.
+Expected location:
+
+- `~/.openclaw/workspace/skills/uncagd`
+
+Use this exact validation flow:
+
+```bash
+openclaw skills install uncagd
+test -f ~/.openclaw/workspace/skills/uncagd/SKILL.md && echo "installed"
+openclaw gateway restart
+openclaw skills list | grep -i uncagd
+```
+
+Manual inspection:
+
+```bash
+sed -n '1,40p' ~/.openclaw/workspace/skills/uncagd/SKILL.md
+```
+
+After marketplace install, skill source may display as `openclaw-workspace`; this is expected.
+
+Helper script:
+
+```bash
+./scripts/verify-clawhub-install.sh
+```
+
+## Local skill loading (repo checkout)
+
+```bash
+openclaw config set skills.load.extraDirs "[\"$HOME/openclaw-cag-memory/skills\"]"
+openclaw config set skills.load.watch true
+openclaw gateway restart
+openclaw skills list | grep -i uncagd
+```
+
+## MCP registration
+
+```bash
+openclaw mcp set uncagd-memory "{\"command\":\"uncagd\",\"args\":[\"mcp\",\"serve\"],\"cwd\":\"$HOME/openclaw-cag-memory\"}"
+openclaw mcp show uncagd-memory
+```
+
 ## CLI
 
 ```bash
 uncagd start
+uncagd mcp serve
 uncagd list --project PROJECT_ID
 uncagd export --project PROJECT_ID --format json
 uncagd export --project PROJECT_ID --format memory_md
@@ -62,6 +116,96 @@ uncagd reject MEMORY_ID --reason "obsolete"
 uncagd compress --project PROJECT_ID --older-than-days 14 --max-items 10
 uncagd resolve --project PROJECT_ID --statement "Use X" --kind architecture --strategy create_candidate
 uncagd review --project PROJECT_ID
+```
+
+## Windows 11 via WSL2 (recommended)
+
+Use WSL2 Ubuntu for OpenClaw + Node + MCP workflows.
+
+1. Keep repo inside WSL filesystem.
+Good: `~/openclaw-cag-memory`
+Avoid: `/mnt/c/Users/<user>/openclaw-cag-memory`
+
+2. Install prerequisites:
+
+```bash
+sudo apt update
+sudo apt install -y curl git build-essential python3 make g++
+```
+
+3. Clean setup flow:
+
+```bash
+cd ~/openclaw-cag-memory
+rm -rf node_modules package-lock.json
+npm install
+npm run build --if-present
+npm test --if-present
+```
+
+4. Local CLI test:
+
+```bash
+npm link
+command -v uncagd
+uncagd --help
+```
+
+If `uncagd --help` fails with missing `commander`:
+
+```bash
+npm install commander
+npm run build
+npm link
+```
+
+## SSH/SCP Windows transfer note
+
+Use forward slashes or quoted Windows paths:
+
+```bash
+scp openclaw-cag-memory.tar.gz sc@WINDOWS_IP:'C:/Users/sc/Downloads/openclaw-cag-memory.tar.gz'
+```
+
+Unpack inside WSL:
+
+```bash
+cp /mnt/c/Users/sc/Downloads/openclaw-cag-memory.tar.gz ~/
+cd ~
+tar -xzf openclaw-cag-memory.tar.gz
+cd ~/openclaw-cag-memory
+```
+
+## Troubleshooting OpenClaw config drift
+
+```bash
+openclaw doctor --fix
+openclaw doctor --repair
+openclaw gateway restart
+```
+
+If config validation fails on stale keys (example `models.bedrockDiscovery`), remove unsupported keys from:
+
+- `~/.openclaw/openclaw.json`
+
+Then run:
+
+```bash
+openclaw doctor --fix
+openclaw config validate
+openclaw gateway restart
+```
+
+## Security notes
+
+Do not place API keys in this repo or in `SKILL.md`.
+Put provider keys in shell environment or secured OpenClaw config.
+
+Example:
+
+```bash
+echo 'export NVIDIA_API_KEY="..."' >> ~/.bashrc
+source ~/.bashrc
 ```
 
 ## Stable MCP contract
